@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRESPORT — Servicios Deportivos, Educación y Ocio en León</title>
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #0e1016;
+      --surface-2: #141722;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(59, 130, 246, 0.65);
+      --text: #f5f7fa;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --whatsapp: #22c55e;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main { flex: 1; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= HEADER & NAVEGACIÓN ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(5, 5, 7, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 14px;
+    }
+
+    /* Logo limpio de TRESPORT sin bordes ni contenedor */
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .logo-container:hover {
+      transform: translateY(-1px);
+      opacity: 0.9;
+    }
+
+    .logo-img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(59, 130, 246, 0.55);
+      font-weight: 600;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 20px 18px;
+      background: #0a0c12;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-drawer.open { display: flex; }
+
+    .mobile-drawer .nav-btn {
+      text-align: left;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+    }
+
+    /* Logo limpio en cada sección sin bordes ni fondo */
+    .section-logo-badge {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .section-logo-badge img {
+      height: 40px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    /* ================= BOTONES ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #050507;
+      box-shadow: 0 4px 18px rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 22px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-wa {
+      background: rgba(34, 197, 94, 0.14);
+      color: #dcfce7;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-wa:hover {
+      background: rgba(34, 197, 94, 0.28);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-gmail {
+      background: rgba(234, 67, 53, 0.14);
+      color: #fecaca;
+      border: 1px solid rgba(234, 67, 53, 0.42);
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-gmail:hover {
+      background: rgba(234, 67, 53, 0.26);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .social-icon-img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .social-icon-cover {
+      object-fit: cover;
+    }
+
+    /* ================= SISTEMA DE VISTAS ================= */
+    .page-view {
+      display: none;
+      animation: pageFade 0.35s ease;
+    }
+
+    .page-view.active { display: block; }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-banner {
+      position: relative;
+      padding: 58px 0 50px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 42px;
+    }
+
+    .page-banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+      z-index: 0;
+    }
+
+    .page-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.88) 85%, var(--bg) 100%);
+      z-index: 1;
+    }
+
+    .page-banner .container { position: relative; z-index: 2; }
+
+    .banner-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #60a5fa;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 6.8vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 4.8vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .lead {
+      color: #e2e8f0;
+      font-size: clamp(0.98rem, 3vw, 1.12rem);
+      max-width: 680px;
+    }
+
+    .content-block { padding: 44px 0; }
+
+    /* ================= INICIO: HERO CARRUSEL (5 IMÁGENES + 5 ESLÓGANES) ================= */
+    .hero-carousel {
+      position: relative;
+      min-height: clamp(470px, 74vh, 660px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+
+    .hero-slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1);
+      transition: transform 7s ease-out;
+    }
+
+    .hero-slide.active .hero-slide-img {
+      transform: scale(1.06);
+    }
+
+    .hero-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(5, 5, 7, 0.36) 0%,
+        rgba(5, 5, 7, 0.44) 55%,
+        rgba(5, 5, 7, 0.78) 92%,
+        var(--bg) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-slide-content {
+      position: relative;
+      z-index: 2;
+      padding: 70px 20px 88px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Logo limpio en portada sin bordes ni fondo */
+    .hero-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-logo-wrap img {
+      height: 64px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.55));
+    }
+
+    .hero-slide-content h1 {
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+      margin-bottom: 14px;
+    }
+
+    .hero-quote {
+      font-size: clamp(1.02rem, 3.3vw, 1.24rem);
+      color: #f8fafc;
+      font-weight: 500;
+      max-width: 680px;
+      margin: 0 auto;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(5, 5, 7, 0.48);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .hero-nav-arrow:hover {
+      background: rgba(59, 130, 246, 0.65);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .hero-prev { left: 20px; }
+    .hero-next { right: 20px; }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      gap: 9px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(5, 5, 7, 0.45);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.4);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .hero-dot.active {
+      width: 28px;
+      background: #ffffff;
+    }
+
+    /* ================= INICIO: OPINIONES AUTOMÁTICAS ================= */
+    .testimonials-box {
+      background: linear-gradient(145deg, #0f1422 0%, #0b0d14 100%);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 24px;
+      padding: 32px 24px;
+      position: relative;
+    }
+
+    .testimonials-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .t-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .testimonial-stage {
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .testimonial-slide {
+      display: none;
+      animation: slideFade 0.45s ease;
+    }
+
+    .testimonial-slide.active { display: block; }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .t-text {
+      font-size: clamp(1rem, 3.1vw, 1.2rem);
+      color: #f8fafc;
+      font-weight: 500;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .t-author {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .t-author strong { color: #ffffff; }
+
+    .t-tag {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .t-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .t-dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .t-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .t-dot.active {
+      width: 22px;
+      background: var(--accent);
+    }
+
+    .t-arrows { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .t-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+
+    .t-arrow:hover { background: rgba(59, 130, 246, 0.32); }
+
+    /* ================= INICIO: DOSSIER + TRABAJA CON NOSOTROS ================= */
+    .home-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .bento-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .dossier-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .dossier-cover-btn {
+      position: relative;
+      display: block;
+      width: 195px;
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65), 0 0 24px rgba(59, 130, 246, 0.22);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      flex-shrink: 0;
+      background: #0a0c12;
+    }
+
+    .dossier-cover-btn:hover {
+      transform: translateY(-6px) rotate(-1.5deg);
+      border-color: #ffffff;
+      box-shadow: 0 24px 46px rgba(0, 0, 0, 0.78), 0 0 34px rgba(59, 130, 246, 0.48);
+    }
+
+    .dossier-cover-btn img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .dossier-download-overlay {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(5, 5, 7, 0.86);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .jobs-panel {
+      background: linear-gradient(145deg, #101827 0%, #0c0e15 100%);
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+
+    .jobs-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 6px;
+    }
+
+    .job-chip {
+      font-size: 0.78rem;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* ================= SERVICIOS ================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 205px;
+      overflow: hidden;
+      background: #141722;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .card-img-wrap img { transform: scale(1.06); }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(5, 5, 7, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      color: #93c5fd;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .service-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .service-body h3 { font-size: 1.24rem; font-weight: 700; color: #ffffff; }
+    .service-desc { font-size: 0.9rem; color: #cbd5e1; line-height: 1.62; }
+
+    .activity-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .activity-pill {
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: #dbeafe;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.26);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    /* ================= ACERCA DE NOSOTROS, TIMELINE Y TARJETAS CON IMAGEN ================= */
+    .about-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 44px;
+      align-items: center;
+    }
+
+    .about-text-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    .about-photo-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 100%;
+      min-height: 280px;
+    }
+
+    .about-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 12px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: clamp(1.4rem, 4.5vw, 2rem);
+      color: #ffffff;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-box span { font-size: 0.8rem; color: var(--text-muted); }
+
+    .timeline-section {
+      background: linear-gradient(160deg, #0d111d 0%, #090a10 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 22px;
+      margin-bottom: 52px;
+    }
+
+    .timeline-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .timeline-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      top: 25px;
+      left: 8%;
+      right: 8%;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6, #06b6d4, #10b981, #f59e0b, #a855f7);
+      z-index: 0;
+      opacity: 0.72;
+    }
+
+    .tl-node {
+      position: relative;
+      z-index: 1;
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0;
+    }
+
+    .tl-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #0a0c12;
+      border: 3px solid var(--node-color);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px color-mix(in srgb, var(--node-color) 35%, transparent);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tl-node:hover .tl-circle,
+    .tl-node.active .tl-circle {
+      background: var(--node-color);
+      color: #050507;
+      transform: scale(1.14);
+      box-shadow: 0 0 26px var(--node-color);
+    }
+
+    .tl-short {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      display: none;
+    }
+
+    .tl-node.active .tl-short { color: #ffffff; }
+
+    .tl-detail-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid var(--active-color, #3b82f6);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 0 28px color-mix(in srgb, var(--active-color, #3b82f6) 18%, transparent);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tl-detail-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #050507;
+      background: var(--active-color, #3b82f6);
+      margin-bottom: 10px;
+    }
+
+    .tl-detail-card h3 { font-size: 1.18rem; color: #ffffff; margin-bottom: 6px; }
+    .tl-detail-card p { font-size: 0.95rem; color: #dbeafe; }
+
+    /* Tarjetas con imagen para Ámbitos de actuación y Rasgos distintivos */
+    .traits-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 22px;
+      margin-bottom: 52px;
+    }
+
+    .trait-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .trait-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .trait-img-wrap {
+      width: 100%;
+      height: 155px;
+      overflow: hidden;
+      background: #141722;
+      position: relative;
+    }
+
+    .trait-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .trait-card:hover .trait-img-wrap img { transform: scale(1.06); }
+
+    .trait-body {
+      padding: 18px 20px 20px;
+      flex: 1;
+    }
+
+    .trait-body h3 {
+      font-size: 1.02rem;
+      color: #93c5fd;
+      margin-bottom: 7px;
+      line-height: 1.3;
+    }
+
+    .trait-body p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    /* ================= COLABORADORES ================= */
+    .partners-group { margin-bottom: 38px; }
+    .partners-group h3 { font-size: 1.12rem; color: #93c5fd; margin-bottom: 16px; }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .partner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      min-height: 150px;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .partner-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .partner-logo-wrap {
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 112px;
+      height: 76px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .partner-logo-wrap img {
+      max-height: 58px;
+      max-width: 90px;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    .partner-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.35;
+    }
+
+    /* ================= CONTACTO + FORMULARIO ================= */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .contact-form-card,
+    .contact-direct-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+    }
+
+    .contact-direct-card {
+      background: linear-gradient(145deg, #0f1626 0%, #090b10 100%);
+      border-color: rgba(59, 130, 246, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: #08090d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus { border-color: var(--accent); }
+
+    .field textarea { min-height: 120px; resize: vertical; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .checkbox-row input { width: auto; margin-top: 3px; }
+
+    .form-status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #bbf7d0;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+
+    .wa-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .socials-wrap {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ================= FOOTER & MODAL ================= */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 40px;
+    }
+
+    /* Logo limpio en pie de página sin bordes ni fondo */
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .footer-logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-social-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+    }
+
+    .footer-links {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #0e1017;
+      border: 1px solid var(--border-hover);
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 26px;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .modal h3 { color: #ffffff; margin-bottom: 12px; font-size: 1.25rem; }
+    .modal h4 { color: #93c5fd; margin: 14px 0 6px; font-size: 0.96rem; }
+    .modal-close { margin-top: 20px; width: 100%; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (min-width: 640px) {
+      .hero-nav-arrow { display: inline-flex; }
+      .dossier-wrap { flex-direction: row; align-items: center; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .traits-cards { grid-template-columns: repeat(2, 1fr); }
+      .partners-grid { grid-template-columns: repeat(3, 1fr); }
+      .tl-short { display: block; }
+      .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    }
+
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+      .menu-toggle { display: none; }
+      .home-bottom-grid { grid-template-columns: 1.15fr 0.85fr; }
+      .about-intro-grid { grid-template-columns: 1.25fr 0.75fr; }
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+      .traits-cards { grid-template-columns: repeat(3, 1fr); }
+      .partners-grid { grid-template-columns: repeat(4, 1fr); }
+      .contact-layout { grid-template-columns: 1.25fr 0.75fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= CABECERA ================= -->
+  <header>
+    <div class="container nav">
+      <button type="button" class="logo-container" onclick="navigateTo('inicio')" aria-label="TRESPORT Inicio">
+        <img src="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png" class="logo-img" alt="TRESPORT — Servicios Deportivos">
+      </button>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <button type="button" class="nav-btn active" data-page="inicio" onclick="navigateTo('inicio')">Inicio</button>
+        <button type="button" class="nav-btn" data-page="servicios" onclick="navigateTo('servicios')">Servicios</button>
+        <button type="button" class="nav-btn" data-page="nosotros" onclick="navigateTo('nosotros')">Acerca de nosotros</button>
+        <button type="button" class="nav-btn" data-page="colaboradores" onclick="navigateTo('colaboradores')">Colaboradores</button>
+        <button type="button" class="nav-btn" data-page="contacto" onclick="navigateTo('contacto')">Contacto</button>
+      </nav>
+
+      <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Abrir menú">☰ Menú</button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <button type="button" class="nav-btn active" data-page="inicio" onclick="navigateTo('inicio')">Inicio</button>
+      <button type="button" class="nav-btn" data-page="servicios" onclick="navigateTo('servicios')">Servicios</button>
+      <button type="button" class="nav-btn" data-page="nosotros" onclick="navigateTo('nosotros')">Acerca de nosotros</button>
+      <button type="button" class="nav-btn" data-page="colaboradores" onclick="navigateTo('colaboradores')">Colaboradores</button>
+      <button type="button" class="nav-btn" data-page="contacto" onclick="navigateTo('contacto')">Contacto</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================================================== -->
+    <!-- VISTA 1: INICIO (CARRUSEL 5 IMÁGENES + OPINIONES + DOSSIER + EMPLEO) -->
+    <!-- ===================================================== -->
+    <div id="page-inicio" class="page-view active">
+
+      <section class="hero-carousel" id="heroCarousel" aria-label="Presentación TRESPORT">
+
+        <!-- Slide 1: Voleibol de niños -->
+        <div class="hero-slide active">
+          <img class="hero-slide-img"
+               src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=1600&q=85"
+               onerror="this.src='https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1600&q=85'"
+               alt="Voleibol y deporte base TRESPORT">
+          <div class="hero-slide-content">
+            <div class="hero-logo-wrap">
+              <img src="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png" alt="TRESPORT">
+            </div>
+            <h1>Deporte, educación y ocio en movimiento.</h1>
+            <p class="hero-quote">«En TRESPORT no solo ofrecemos actividades deportivas y educativas; brindamos una experiencia que transforma vidas.»</p>
+          </div>
+        </div>
+
+        <!-- Slide 2: Ludoteca -->
+        <div class="hero-slide">
+          <img class="hero-slide-img"
+               src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1600&q=85"
+               onerror="this.src='https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1600&q=85'"
+               alt="Ludotecas y campamentos urbanos TRESPORT">
+          <div class="hero-slide-content">
+            <div class="hero-logo-wrap">
+              <img src="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png" alt="TRESPORT">
+            </div>
+            <h1>Espacios seguros para jugar, crear y crecer.</h1>
+            <p class="hero-quote">«Ludotecas y campamentos urbanos pensados para disfrutar aprendiendo y facilitar la conciliación de las familias.»</p>
+          </div>
+        </div>
+
+        <!-- Slide 3: Gimnasia de niños -->
+        <div class="hero-slide">
+          <img class="hero-slide-img"
+               src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1600&q=85"
+               onerror="this.src='https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1600&q=85'"
+               alt="Gimnasia infantil y movimiento TRESPORT">
+          <div class="hero-slide-content">
+            <div class="hero-logo-wrap">
+              <img src="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png" alt="TRESPORT">
+            </div>
+            <h1>Impulsamos hábitos activos desde pequeños.</h1>
+            <p class="hero-quote">«Gimnasia, psicomotricidad y escuelas deportivas que despiertan la confianza, el compañerismo y la ilusión.»</p>
+          </div>
+        </div>
+
+        <!-- Slide 4: Clase de ciencia con niños -->
+        <div class="hero-slide">
+          <img class="hero-slide-img"
+               src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1600&q=85"
+               onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=85'"
+               alt="Talleres de Diverciencia y actividades formativas">
+          <div class="hero-slide-content">
+            <div class="hero-logo-wrap">
+              <img src="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png" alt="TRESPORT">
+            </div>
+            <h1>Aprender también es una gran aventura.</h1>
+            <p class="hero-quote">«Diverciencia, cocina, fotografía digital y talleres creativos que despiertan la curiosidad en cada edad.»</p>
+          </div>
+        </div>
+
+        <!-- Slide 5: Gimnasia de adultos -->
+        <div class="hero-slide">
+          <img class="hero-slide-img"
+               src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1600&q=85"
+               onerror="this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1600&q=85'"
+               alt="Gimnasia para adultos y aulas de salud TRESPORT">
+          <div class="hero-slide-content">
+            <div class="hero-logo-wrap">
+              <img src="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png" alt="TRESPORT">
+            </div>
+            <h1>Bienestar, energía y comunidad en cada etapa.</h1>
+            <p class="hero-quote">«Aulas de salud, gimnasia para adultos, yoga, pilates y ocio activo para cuidarte y disfrutar en compañía.»</p>
+          </div>
+        </div>
+
+        <button type="button" class="hero-nav-arrow hero-prev" onclick="moveHeroSlide(-1)" aria-label="Imagen anterior">‹</button>
+        <button type="button" class="hero-nav-arrow hero-next" onclick="moveHeroSlide(1)" aria-label="Siguiente imagen">›</button>
+
+        <div class="hero-dots" id="heroDots"></div>
+      </section>
+
+      <!-- Opiniones automáticas de clientes (21 reseñas) -->
+      <section class="content-block container">
+        <div class="testimonials-box" id="testimonialsBox">
+          <div class="testimonials-head">
+            <div>
+              <span class="section-label">Opiniones</span>
+              <h2 style="margin-bottom: 0;">Lo que dicen las familias y participantes</h2>
+            </div>
+            <span class="t-counter" id="tCounter">01 / 21</span>
+          </div>
+
+          <div class="testimonial-stage" id="testimonialStage">
+            <div class="testimonial-slide active">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Mi hija empezó este año en gimnasia rítmica y sale cada tarde feliz. Los monitores tienen una paciencia y una cercanía increíbles; se nota muchísimo el cariño con el que trabajan.»</p>
+              <div class="t-author"><strong>Laura M.</strong> · Madre de alumna <span class="t-tag">Gimnasia Rítmica</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Los campamentos urbanos y la ludoteca nos salvan cada verano y cada festivo. Los peques hacen amigos, aprenden con talleres súper originales y no quieren irse a casa.»</p>
+              <div class="t-author"><strong>Carlos y Elena</strong> · Familia en La Bañeza <span class="t-tag">Ludotecas y Campamentos</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Llevo tres cursos en las aulas de salud y gimnasia para adultos. He ganado movilidad, energía y un grupo de compañeras estupendo. ¡Es el mejor rato de la semana!»</p>
+              <div class="t-author"><strong>Mª Carmen G.</strong> · Alumna <span class="t-tag">Aulas de Salud</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Mi hijo está encantado en la escuela de voleibol. No solo han mejorado técnicamente un montón, sino que les inculcan compañerismo y respeto en cada entrenamiento y torneo.»</p>
+              <div class="t-author"><strong>Javier R.</strong> · Padre de alumno <span class="t-tag">Voleibol</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Probé las clases de zumba y aquaerobic y me enganché desde el primer día. Las sesiones son súper amenas, bien adaptadas a todos los niveles y con un ambiente inmejorable.»</p>
+              <div class="t-author"><strong>Sonia F.</strong> · Participante <span class="t-tag">Zumba y Aquaerobic</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Los talleres de manualidades y artesanía son una maravilla para desconectar de la rutina. Siempre traen ideas nuevas y aprendemos muchísimo en un ambiente muy acogedor.»</p>
+              <div class="t-author"><strong>Pilar D.</strong> · Alumna <span class="t-tag">Talleres de Manualidades</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«La organización de la liga de tenis fue impecable de principio a fin. Cuadros siempre al día, flexibilidad para cuadrar partidos y un ambiente deportivo de diez entre todos los jugadores.»</p>
+              <div class="t-author"><strong>David S.</strong> · Jugador participante <span class="t-tag">Liga de Tenis</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«El campamento urbano de verano superó todas nuestras expectativas. Entre juegos de agua, gymkanas y salidas, mi hijo llegaba agotado pero con una sonrisa enorme cada mediodía.»</p>
+              <div class="t-author"><strong>Beatriz L.</strong> · Madre de participante <span class="t-tag">Campamento Urbano</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Para conciliar en julio y agosto son un salvavidas. El equipo de monitores transmite muchísima tranquilidad y cada semana cambian la temática para que los niños nunca se aburran.»</p>
+              <div class="t-author"><strong>Roberto y Marta</strong> · Familia <span class="t-tag">Campamento de Verano</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Es el tercer verano consecutivo que repetimos en el campamento urbano y ya nos están preguntando cuándo abren las inscripciones del próximo. Se nota la experiencia y el buen rollo.»</p>
+              <div class="t-author"><strong>Nuria P.</strong> · Madre de dos niños <span class="t-tag">Campamento de Verano</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Empecé en las clases de pádel sin haber cogido una pala en mi vida y en pocos meses ya juego partidos completos. El entrenador corrige con claridad y hace las clases muy dinámicas.»</p>
+              <div class="t-author"><strong>Adrián V.</strong> · Alumno adulto <span class="t-tag">Clases de Pádel</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Mi hija era súper tímida y desde que va a baile moderno ha ganado una seguridad increíble. La actuación de fin de curso nos emocionó muchísimo a todas las familias.»</p>
+              <div class="t-author"><strong>Patricia C.</strong> · Madre de alumna <span class="t-tag">Baile Moderno</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«El taller de cocina para niños es todo un acierto. Aprenden recetas ricas y saludables divirtiéndose un montón, y ahora en casa siempre quiere ayudarnos a preparar la cena.»</p>
+              <div class="t-author"><strong>Raquel H.</strong> · Madre de alumno <span class="t-tag">Cocina Infantil</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Diverciencia es, sin duda, la actividad favorita de mi hijo. Cada semana vuelve fascinado contándonos el experimento que ha hecho y explicándonos por qué pasa cada reacción.»</p>
+              <div class="t-author"><strong>Marcos T.</strong> · Padre de alumno <span class="t-tag">Diverciencia</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Increíble cómo consiguen que los peques aprendan ciencia jugando y sin mirar una pantalla. Todo súper seguro, participativo y adaptado a su edad.»</p>
+              <div class="t-author"><strong>Isabel A.</strong> · Madre de alumna <span class="t-tag">Diverciencia</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Contratamos el taller de Diverciencia en nuestro centro y fue un éxito absoluto. Los niños no perdían detalle y el profesorado quedó encantado con el nivel pedagógico.»</p>
+              <div class="t-author"><strong>Lucía N.</strong> · Directiva AMPA <span class="t-tag">Diverciencia</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Nuestro peque tenía bastante respeto a la piscina y con los monitores de natación perdió el miedo en cuestión de semanas. Ahora nada con total soltura y seguridad.»</p>
+              <div class="t-author"><strong>Fernando B.</strong> · Padre de alumno <span class="t-tag">Natación Infantil</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Las clases de patinaje en línea son divertidísimas. Empiezan desde lo básico enseñando a frenar y caer bien con juegos, y en un trimestre ya patinan con muchísima confianza.»</p>
+              <div class="t-author"><strong>Cristina O.</strong> · Madre de alumna <span class="t-tag">Patinaje en Línea</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Gracias a las sesiones de yoga y pilates me han desaparecido casi por completo los dolores de espalda. La profesora adapta los ejercicios a cada persona y sales como nueva.»</p>
+              <div class="t-author"><strong>Ana Belén R.</strong> · Alumna <span class="t-tag">Yoga y Pilates</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«Organizaron nuestra jornada de team building con una gymkana empresarial y nos reímos como hacía años. Todo medido al detalle y perfecto para unir a los distintos departamentos.»</p>
+              <div class="t-author"><strong>Sergio M.</strong> · Responsable de RR. HH. <span class="t-tag">Ocio para Empresas</span></div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="stars">★★★★★</div>
+              <p class="t-text">«En Navidad y Semana Santa siempre contamos con sus ludotecas. Los horarios facilitan muchísimo el trabajo a los padres y el trato con los niños es de diez.»</p>
+              <div class="t-author"><strong>Verónica G.</strong> · Madre de familia <span class="t-tag">Ludotecas</span></div>
+            </div>
+          </div>
+
+          <div class="t-controls">
+            <div class="t-dots" id="testimonialDots"></div>
+            <div class="t-arrows">
+              <button type="button" class="t-arrow" onclick="moveTestimonial(-1)" aria-label="Opinión anterior">‹</button>
+              <button type="button" class="t-arrow" onclick="moveTestimonial(1)" aria-label="Siguiente opinión">›</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dossier descargable + Trabaja con nosotros -->
+      <section class="content-block container" style="padding-top: 8px;">
+        <div class="home-bottom-grid">
+          <div class="bento-panel">
+            <div class="dossier-wrap">
+              <a href="https://drive.google.com/file/d/11nnPv5O6kiNwrUbPZu3QoTFLvVVzkJ0z/view?usp=drivesdk"
+                 target="_blank" rel="noopener"
+                 class="dossier-cover-btn"
+                 title="Ver y descargar el Catálogo de Servicios TRESPORT">
+                <img src="https://i.postimg.cc/0bCVsbQw/Portada-Catalogo-de-Servicios.png" alt="Portada Catálogo de Servicios TRESPORT">
+                <span class="dossier-download-overlay">⬇ Descargar PDF</span>
+              </a>
+
+              <div>
+                <span class="section-label">Catálogo oficial</span>
+                <h2 style="font-size: 1.5rem;">Descarga nuestro dossier de actividades</h2>
+                <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px;">
+                  Pulsa sobre la portada para consultar o descargar nuestra propuesta completa para colegios, ayuntamientos, juntas vecinales y empresas.
+                </p>
+                <a href="https://drive.google.com/file/d/11nnPv5O6kiNwrUbPZu3QoTFLvVVzkJ0z/view?usp=drivesdk"
+                   target="_blank" rel="noopener" class="btn btn-secondary">
+                  Abrir dossier completo ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-panel jobs-panel">
+            <div>
+              <span class="section-label" style="color: #6ee7b7;">Talento y equipo</span>
+              <h2 style="font-size: 1.5rem;">Trabaja con nosotros</h2>
+              <p style="color: #cbd5e1; font-size: 0.92rem;">
+                En TRESPORT seguimos creciendo en León. Si te apasiona el deporte, la educación o el ocio y tiempo libre, envíanos tu currículum.
+              </p>
+              <div class="jobs-roles">
+                <span class="job-chip">Monitores deportivos</span>
+                <span class="job-chip">Ocio y tiempo libre</span>
+                <span class="job-chip">Docentes y talleres</span>
+              </div>
+            </div>
+
+            <div>
+              <a href="mailto:tresportcb@gmail.com?subject=Candidatura%20%2F%20Curr%C3%ADculum%20-%20TRESPORT&body=Hola%20equipo%20de%20TRESPORT%2C%0A%0AMe%20gustar%C3%ADa%20formar%20parte%20de%20vuestro%20equipo.%20Adjunto%20mi%20curr%C3%ADculum%20y%20os%20indico%20mi%20disponibilidad%20y%20especialidad%3A%0A%0A-%20Nombre%3A%0A-%20Tel%C3%A9fono%3A%0A-%20Especialidad%20%2F%20Titulaci%C3%B3n%3A%0A"
+                 class="btn btn-primary" style="width: 100%;">
+                <img src="https://i.postimg.cc/jwsbZ4Hk/Gmail-icon-(2020)-svg.webp" alt="Gmail" class="social-icon-img" style="width: 20px; height: 20px;">
+                <span>Enviar mi currículum por correo</span>
+              </a>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; text-align: center;">
+                Correo de selección: tresportcb@gmail.com
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- VISTA 2: SERVICIOS (INFO ÍNTEGRA DEL DOSSIER)         -->
+    <!-- ===================================================== -->
+    <div id="page-servicios" class="page-view">
+      <div class="page-banner">
+        <img class="page-banner-img"
+             src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=1400&q=80"
+             onerror="this.src='https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1400&q=80'"
+             alt="Servicios deportivos TRESPORT">
+        <div class="container">
+          <div class="banner-top-row">
+            <span class="section-label" style="margin-bottom: 0;">Propuesta completa</span>
+            <div class="section-logo-badge">
+              <img src="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png" alt="TRESPORT">
+            </div>
+          </div>
+          <h1>Servicios que ofrecemos</h1>
+          <p class="lead">9 áreas especializadas con programas diseñados a medida para colegios, ayuntamientos, empresas y familias en toda la provincia de León.</p>
+        </div>
+      </div>
+
+      <section class="container" style="padding-bottom: 50px;">
+        <div class="services-grid">
+
+          <!-- 01 ACTIVIDADES DEPORTIVAS -->
+          <article class="service-card">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.src='https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80'"
+                   alt="Actividades Deportivas - Voleibol">
+              <span class="card-badge">01 · Deportes</span>
+            </div>
+            <div class="service-body">
+              <h3>Actividades Deportivas</h3>
+              <p class="service-desc">
+                En TRESPORT, nuestra pasión es impulsar el bienestar a través de la actividad física y el deporte. Ofrecemos una amplia gama de actividades deportivas diseñadas para inspirar, energizar y mejorar la vida de nuestros clientes. Desde la educación física escolar hasta el entrenamiento deportivo de alto nivel, nuestros programas están respaldados por nuestros años de experiencia en la provincia de León y una sólida reputación en la comunidad. Nuestro compromiso es brindar a las personas de todas las edades y niveles de habilidad la oportunidad de explorar su potencial, promoviendo la salud y el espíritu competitivo.
+              </p>
+              <div class="activity-list">
+                <span class="activity-pill">Voleibol</span>
+                <span class="activity-pill">Gimnasia rítmica</span>
+                <span class="activity-pill">Pádel</span>
+                <span class="activity-pill">Balonmano</span>
+                <span class="activity-pill">Tenis</span>
+                <span class="activity-pill">Patinaje en línea</span>
+                <span class="activity-pill">Fútbol sala</span>
+                <span class="activity-pill">Natación</span>
+                <span class="activity-pill">Baloncesto</span>
+                <span class="activity-pill">Y muchos más...</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 ACTIVIDADES FORMATIVAS -->
+          <article class="service-card">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80'"
+                   alt="Actividades Formativas y Diverciencia">
+              <span class="card-badge">02 · Formación</span>
+            </div>
+            <div class="service-body">
+              <h3>Actividades Formativas</h3>
+              <p class="service-desc">
+                En TRESPORT, creemos que el aprendizaje es una aventura emocionante que nunca debe dejar de ser divertida. Ofrecemos una variedad de actividades formativas diseñadas para estimular la curiosidad y el conocimiento en personas de todas las edades, combinando educación y entretenimiento. Entendemos que cada individuo tiene intereses y necesidades educativas únicas; por eso, ofrecemos una amplia gama de opciones formativas y horarios flexibles para adaptarnos a tu estilo de vida y objetivos.
+              </p>
+              <div class="activity-list">
+                <span class="activity-pill">Cursos de idiomas</span>
+                <span class="activity-pill">Actividades artísticas</span>
+                <span class="activity-pill">TIC</span>
+                <span class="activity-pill">Imagen y fotografía digital</span>
+                <span class="activity-pill">Diverciencia</span>
+                <span class="activity-pill">Cocina</span>
+                <span class="activity-pill">Primeros auxilios</span>
+                <span class="activity-pill">Monitor deportivo</span>
+                <span class="activity-pill">Monitor de tiempo libre</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 ACTIVIDADES ACUÁTICAS -->
+          <article class="service-card">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=900&q=80" alt="Actividades Acuáticas">
+              <span class="card-badge">03 · Agua</span>
+            </div>
+            <div class="service-body">
+              <h3>Actividades Acuáticas</h3>
+              <p class="service-desc">
+                En TRESPORT, te invitamos a sumergirte en el emocionante mundo de las actividades acuáticas. Nuestros programas están diseñados para brindar experiencias refrescantes y llenas de emoción en el agua, desde clases de natación hasta deportes acuáticos y aventuras en ríos y lagos, adaptados a todas las edades y niveles. Siempre priorizamos la seguridad: nuestros instructores altamente calificados garantizan que los participantes adquieran habilidades seguras mientras promueven la confianza en sí mismos.
+              </p>
+              <div class="activity-list">
+                <span class="activity-pill">Natación niños</span>
+                <span class="activity-pill">Natación adultos</span>
+                <span class="activity-pill">Acuagym</span>
+                <span class="activity-pill">Salvamento y socorrismo</span>
+                <span class="activity-pill">Piragüismo</span>
+                <span class="activity-pill">Surf</span>
+                <span class="activity-pill">Paddle surf</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 CAMPAMENTOS -->
+          <article class="service-card">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=80" alt="Campamentos urbanos y rurales">
+              <span class="card-badge">04 · Campamentos</span>
+            </div>
+            <div class="service-body">
+              <h3>Campamentos</h3>
+              <p class="service-desc">
+                Estamos comprometidos en brindarte experiencias inolvidables a través de nuestros campamentos, tanto en entornos urbanos como rurales. Nuestros campamentos rurales permiten sumergirse en la naturaleza, desarrollar liderazgo y forjar amistades duraderas lejos del ajetreo diario. Por otro lado, nuestros campamentos urbanos están diseñados para vivir la ciudad de manera divertida y educativa con actividades deportivas, culturales, artísticas y exploración local, guiados por líderes experimentados en un entorno seguro y enriquecedor.
+              </p>
+              <div class="activity-list">
+                <span class="activity-pill">Campamentos</span>
+                <span class="activity-pill">Campamentos urbanos</span>
+                <span class="activity-pill">Campus deportivos</span>
+                <span class="activity-pill">Campamentos temáticos</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 LUDOTECAS -->
+          <article class="service-card">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80" alt="Ludotecas">
+              <span class="card-badge">05 · Ludotecas</span>
+            </div>
+            <div class="service-body">
+              <h3>Ludotecas</h3>
+              <p class="service-desc">
+                En TRESPORT creamos espacios de diversión y aprendizaje para niños a través de nuestras ludotecas. Son lugares donde los más pequeños pueden explorar, jugar y aprender de manera segura y estimulante. Ofrecemos una variedad de actividades educativas y lúdicas que fomentan el desarrollo cognitivo, emocional y social de los niños, brindándoles un entorno enriquecedor donde pueden crecer y prosperar.
+              </p>
+              <div class="activity-list">
+                <span class="activity-pill">Educativas</span>
+                <span class="activity-pill">Recreativas</span>
+                <span class="activity-pill">Terapéuticas</span>
+                <span class="activity-pill">Itinerantes</span>
+                <span class="activity-pill">Digitales</span>
+                <span class="activity-pill">Interculturales</span>
+                <span class="activity-pill">Al aire libre</span>
+                <span class="activity-pill">Inclusivas</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 ACTIVIDADES PARA ADULTOS -->
+          <article class="service-card">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80" alt="Actividades para Adultos">
+              <span class="card-badge">06 · Adultos</span>
+            </div>
+            <div class="service-body">
+              <h3>Actividades para Adultos</h3>
+              <p class="service-desc">
+                Nuestra amplia experiencia nos ha consolidado como referentes en la creación de programas que combinan el aprendizaje, la recreación y el bienestar. Ofrecemos la oportunidad perfecta para desconectar de la rutina diaria, fomentar el crecimiento personal, adquirir nuevas habilidades y aprovechar el tiempo libre de forma activa y enriquecedora. Contamos con un equipo de expertos que garantiza experiencias seguras y llenas de valor, diseñadas para promover la interacción, la creatividad y el bienestar general.
+              </p>
+              <div class="activity-list">
+                <span class="activity-pill">Gimnasia para adultos</span>
+                <span class="activity-pill">Crossfit</span>
+                <span class="activity-pill">Zumba</span>
+                <span class="activity-pill">Baile</span>
+                <span class="activity-pill">Defensa personal</span>
+                <span class="activity-pill">Yoga y pilates</span>
+                <span class="activity-pill">Artesanía (cerámica, pintura, joyería…)</span>
+                <span class="activity-pill">Senderismo y montañismo</span>
+                <span class="activity-pill">Cursos de cocina</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 07 ORGANIZACIÓN DE EVENTOS -->
+          <article class="service-card">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=900&q=80" alt="Organización de torneos y ligas deportivas">
+              <span class="card-badge">07 · Eventos</span>
+            </div>
+            <div class="service-body">
+              <h3>Organización y Gestión de Eventos</h3>
+              <p class="service-desc">
+                Nos apasiona el deporte y organizamos eventos de alto nivel que promueven la salud, el bienestar y la sana competencia, desde torneos recreativos hasta competiciones de alto rendimiento para todas las edades y niveles. Nuestro equipo planifica y gestiona cada detalle asegurando que la logística, la seguridad y las necesidades específicas del cliente estén completamente cubiertas para que todo transcurra de forma eficiente y memorable.
+              </p>
+              <div class="activity-list">
+                <span class="activity-pill">Torneos</span>
+                <span class="activity-pill">Ligas</span>
+                <span class="activity-pill">Gymkanas deportivas</span>
+                <span class="activity-pill">Encuentros inclusivos</span>
+                <span class="activity-pill">Carreras populares</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 08 GESTIÓN DE INSTALACIONES -->
+          <article class="service-card">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80" alt="Gestión de instalaciones deportivas">
+              <span class="card-badge">08 · Instalaciones</span>
+            </div>
+            <div class="service-body">
+              <h3>Gestión de Instalaciones</h3>
+              <p class="service-desc">
+                En TRESPORT, somos tu socio de confianza en la gestión eficiente de instalaciones deportivas y educativas. Hemos perfeccionado la gestión para garantizar su óptimo funcionamiento y rentabilidad. Ya sea un centro deportivo, una piscina o un espacio educativo, nuestro equipo especializado se encarga de todas las necesidades operativas, desde el mantenimiento hasta la programación de actividades y eventos.
+              </p>
+              <div class="activity-list">
+                <span class="activity-pill">Mantenimiento preventivo y correctivo</span>
+                <span class="activity-pill">Gestión de reservas</span>
+                <span class="activity-pill">Alquiler y control de material</span>
+                <span class="activity-pill">Coordinación de personal</span>
+                <span class="activity-pill">Programación deportiva</span>
+                <span class="activity-pill">Control de acceso y seguridad</span>
+                <span class="activity-pill">Logística de torneos</span>
+                <span class="activity-pill">Gestión de abonados y socios</span>
+                <span class="activity-pill">Administración de cursos</span>
+                <span class="activity-pill">Conservación y renovación de material</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 09 OCIO PARA EMPRESAS -->
+          <article class="service-card">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=80" alt="Ocio para empresas y gymkanas de equipo">
+              <span class="card-badge">09 · Empresas</span>
+            </div>
+            <div class="service-body">
+              <h3>Ocio para Empresas</h3>
+              <p class="service-desc">
+                En TRESPORT entendemos la importancia de fomentar el trabajo en equipo y la cohesión dentro de las empresas. Nuestros programas están diseñados para brindar a los empleados experiencias divertidas y desafiantes que promueven la colaboración, la comunicación y la moral en el lugar de trabajo. Nuestra experiencia de más de diez años en la provincia de León nos permite crear programas personalizados a medida de tu empresa.
+              </p>
+              <div class="activity-list">
+                <span class="activity-pill">Team building</span>
+                <span class="activity-pill">Gymkhanas empresariales</span>
+                <span class="activity-pill">Salas de escape temáticas</span>
+                <span class="activity-pill">Jornadas interempresas</span>
+                <span class="activity-pill">Mindfulness y bienestar</span>
+                <span class="activity-pill">Cocina en equipo</span>
+                <span class="activity-pill">Rutas culturales guiadas</span>
+                <span class="activity-pill">Yoga o pilates en grupo</span>
+                <span class="activity-pill">Liderazgo y desarrollo</span>
+                <span class="activity-pill">Aventura (escalada, tirolinas)</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- VISTA 3: ACERCA DE NOSOTROS (6 ÁMBITOS + 12 RASGOS CON IMAGEN) -->
+    <!-- ===================================================== -->
+    <div id="page-nosotros" class="page-view">
+      <div class="page-banner">
+        <img class="page-banner-img"
+             src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80"
+             alt="Equipo y comunidad TRESPORT">
+        <div class="container">
+          <div class="banner-top-row">
+            <span class="section-label" style="margin-bottom: 0;">Sobre TRESPORT</span>
+            <div class="section-logo-badge">
+              <img src="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png" alt="TRESPORT">
+            </div>
+          </div>
+          <h1>Acerca de nosotros</h1>
+          <p class="lead">Un pilar en la promoción de un estilo de vida activo y la excelencia educativa en la provincia de León desde 2010.</p>
+        </div>
+      </div>
+
+      <section class="container" style="padding-bottom: 50px;">
+        <div class="about-intro-grid">
+          <div class="about-text-box">
+            <p>
+              En <strong>TRESPORT</strong>, no solo ofrecemos servicios deportivos y educativos; brindamos una experiencia que transforma vidas. Presentes en la provincia de León desde 2010, hemos sido un pilar en la promoción de un estilo de vida activo y la excelencia educativa.
+            </p>
+            <p>
+              Desde nuestra fundación, hemos trabajado incansablemente para elevar los estándares en la industria de los servicios deportivos y educativos. Durante este tiempo, hemos colaborado con instituciones públicas y privadas en toda la provincia, convirtiéndonos en un referente en nuestra comunidad.
+            </p>
+            <p>
+              Hemos tenido el privilegio de trabajar con escuelas, colegios, empresas, centros deportivos, juntas vecinales y organizaciones gubernamentales, adaptando nuestros servicios a las necesidades únicas de cada cliente. La <strong>excelencia, la integridad, el compromiso y la pasión</strong> son los principios que guían cada aspecto de nuestro trabajo.
+            </p>
+          </div>
+
+          <div class="about-photo-card">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80" alt="Actividad deportiva y educativa TRESPORT">
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box"><strong>+15 años</strong><span>De trayectoria en León</span></div>
+          <div class="stat-box"><strong>+20</strong><span>Trabajadores en equipo</span></div>
+          <div class="stat-box"><strong>6</strong><span>Instituciones públicas activas</span></div>
+        </div>
+
+        <!-- Eje interactivo y colorido de trayectoria -->
+        <div class="timeline-section">
+          <span class="section-label">Presencia de la marca</span>
+          <h2>Nuestra trayectoria</h2>
+          <p class="timeline-hint">Pulsa o pasa el cursor sobre cada año para descubrir nuestra evolución:</p>
+
+          <div class="timeline-track" id="timelineTrack">
+            <button type="button" class="tl-node active" style="--node-color: #3b82f6;"
+                    data-year="2010"
+                    data-color="#3b82f6"
+                    data-title="Fundación de TRESPORT"
+                    data-text="Fundación de la empresa. En aquel momento, nos centramos en desarrollar actividades extraescolares deportivas para colegios."
+                    onmouseenter="selectYear(this)" onclick="selectYear(this)">
+              <span class="tl-circle">2010</span>
+              <span class="tl-short">Inicio</span>
+            </button>
+
+            <button type="button" class="tl-node" style="--node-color: #06b6d4;"
+                    data-year="2012"
+                    data-color="#06b6d4"
+                    data-title="Expansión cultural y eventos"
+                    data-text="Ampliamos nuestra oferta, añadiendo actividades culturales, programas para adultos y gestión de eventos deportivos."
+                    onmouseenter="selectYear(this)" onclick="selectYear(this)">
+              <span class="tl-circle">2012</span>
+              <span class="tl-short">Adultos y Eventos</span>
+            </button>
+
+            <button type="button" class="tl-node" style="--node-color: #10b981;"
+                    data-year="2014"
+                    data-color="#10b981"
+                    data-title="Colaboración institucional"
+                    data-text="Comenzamos a colaborar con instituciones públicas como Ayuntamientos y Juntas Vecinales de toda la provincia."
+                    onmouseenter="selectYear(this)" onclick="selectYear(this)">
+              <span class="tl-circle">2014</span>
+              <span class="tl-short">Ayuntamientos</span>
+            </button>
+
+            <button type="button" class="tl-node" style="--node-color: #f59e0b;"
+                    data-year="2015"
+                    data-color="#f59e0b"
+                    data-title="Campamentos y ludotecas"
+                    data-text="Organizamos nuestros primeros campamentos urbanos y ludotecas, convirtiéndose en una de nuestras grandes especialidades."
+                    onmouseenter="selectYear(this)" onclick="selectYear(this)">
+              <span class="tl-circle">2015</span>
+              <span class="tl-short">Ludotecas</span>
+            </button>
+
+            <button type="button" class="tl-node" style="--node-color: #a855f7;"
+                    data-year="2024"
+                    data-color="#a855f7"
+                    data-title="Consolidación en la provincia"
+                    data-text="En el verano de 2024 ampliamos nuestra plantilla superando los 20 trabajadores y gestionando actividades en seis instituciones públicas diferentes."
+                    onmouseenter="selectYear(this)" onclick="selectYear(this)">
+              <span class="tl-circle">2024</span>
+              <span class="tl-short">+20 Equipo</span>
+            </button>
+          </div>
+
+          <div class="tl-detail-card" id="tlDetailCard" style="--active-color: #3b82f6;">
+            <span class="tl-detail-badge" id="tlDetailYear">2010</span>
+            <h3 id="tlDetailTitle">Fundación de TRESPORT</h3>
+            <p id="tlDetailText">Fundación de la empresa. En aquel momento, nos centramos en desarrollar actividades extraescolares deportivas para colegios.</p>
+          </div>
+        </div>
+
+        <!-- 6 ÁMBITOS DE ACTUACIÓN CON IMAGEN -->
+        <span class="section-label">Dónde intervenimos</span>
+        <h2>Ámbitos de actuación</h2>
+        <div class="traits-cards">
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=800&q=80" alt="Educación Física Escolar" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>1. Educación Física Escolar</h3>
+              <p>Colaboramos con instituciones educativas para enriquecer los programas de educación física, promoviendo un estilo de vida activo entre los estudiantes.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80" alt="Entrenamiento Deportivo" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>2. Entrenamiento Deportivo</h3>
+              <p>Ofrecemos programas de entrenamiento deportivo de alta calidad para atletas de todas las edades y niveles, ayudándolos a alcanzar su máximo potencial.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=800&q=80" alt="Eventos y Competencias Deportivas" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>3. Eventos y Competencias Deportivas</h3>
+              <p>Organizamos eventos deportivos y competencias que fomentan la competencia saludable y el espíritu deportivo en la comunidad.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Formación en Salud y Bienestar" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>4. Formación en Salud y Bienestar</h3>
+              <p>Impulsamos educación sobre salud y bienestar, incluyendo nutrición, prevención de lesiones y hábitos de vida saludables.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80" alt="Programas de Recreación" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>5. Programas de Recreación</h3>
+              <p>Desarrollamos programas de recreación y actividades deportivas para personas de todas las edades, promoviendo la participación activa y el entretenimiento.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" alt="Actividades Formativas y Talleres" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>6. Actividades Formativas y Talleres</h3>
+              <p>Estimulamos la curiosidad y el aprendizaje lúdico a través de talleres prácticos de cocina, Diverciencia, fotografía digital, TIC, idiomas y expresión artística.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 12 RASGOS DISTINTIVOS CON IMAGEN -->
+        <span class="section-label">Qué nos diferencia</span>
+        <h2>Rasgos distintivos de TRESPORT</h2>
+        <div class="traits-cards">
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Enfoque Integral" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Enfoque Integral</h3>
+              <p>Abordamos la salud y el bienestar desde una perspectiva integral, combinando programas deportivos y educativos.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Experiencia en la Comunidad" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Experiencia en la Comunidad</h3>
+              <p>Con más de diez años de historia en León, somos un pilar en la comunidad, colaborando con instituciones públicas y privadas.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" alt="Personal Cualificado" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Personal Cualificado</h3>
+              <p>Nuestro equipo altamente capacitado se dedica a brindar experiencias educativas y deportivas excepcionales.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Innovación Constante" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Innovación Constante</h3>
+              <p>Perseguimos la innovación, integrando nuevas metodologías y tecnologías en nuestros programas.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80" alt="Compromiso con la Excelencia" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Compromiso con la Excelencia</h3>
+              <p>Nos esforzamos por superar las expectativas, garantizando resultados excepcionales.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=80" alt="Impacto Social Positivo" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Impacto Social Positivo</h3>
+              <p>Promovemos la igualdad y diversidad a través de programas inclusivos y accesibles.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80" alt="Colaboración con Instituciones" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Colaboración con Instituciones Públicas y Privadas</h3>
+              <p>Trabajamos en estrecha colaboración con instituciones públicas y privadas para implementar programas deportivos y educativos personalizados.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=800&q=80" alt="Entrenamiento Especializado" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Entrenamiento Especializado</h3>
+              <p>Ofrecemos entrenamiento especializado para deportes específicos, proporcionando a los atletas las habilidades y el conocimiento necesario para sobresalir en su disciplina.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=80" alt="Programas Inclusivos" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Programas Inclusivos</h3>
+              <p>Nuestra empresa se compromete a promover la inclusión y la accesibilidad, garantizando que las personas de diversas habilidades y antecedentes puedan beneficiarse de nuestros servicios.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="Servicios Corporativos" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Servicios Corporativos</h3>
+              <p>Colaboramos con empresas para promover la salud y el bienestar de sus empleados a través de programas deportivos y educativos en el lugar de trabajo.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="Educación Continua" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Educación Continua</h3>
+              <p>Ofrecemos oportunidades de educación continua para aquellos que buscan mejorar sus habilidades y conocimientos en el ámbito deportivo y educativo.</p>
+            </div>
+          </article>
+
+          <article class="trait-card">
+            <div class="trait-img-wrap">
+              <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80" alt="Cercanía y Conciliación Familiar" loading="lazy">
+            </div>
+            <div class="trait-body">
+              <h3>Cercanía y Conciliación Familiar</h3>
+              <p>Escuchamos las necesidades reales de las familias, colegios y municipios para ofrecer programas flexibles, cercanos y pensados para facilitar el día a día.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- VISTA 4: COLABORADORES (17 ENTIDADES CON LOGO REAL)   -->
+    <!-- ===================================================== -->
+    <div id="page-colaboradores" class="page-view">
+      <div class="page-banner">
+        <img class="page-banner-img"
+             src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1400&q=80"
+             alt="Instituciones colaboradoras en León">
+        <div class="container">
+          <div class="banner-top-row">
+            <span class="section-label" style="margin-bottom: 0;">Confianza y trayectoria</span>
+            <div class="section-logo-badge">
+              <img src="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png" alt="TRESPORT">
+            </div>
+          </div>
+          <h1>Asociaciones, colegios e instituciones</h1>
+          <p class="lead">Ayuntamientos, juntas vecinales, colegios y AMPAs de la provincia de León con los que hemos colaborado.</p>
+        </div>
+      </div>
+
+      <section class="container" style="padding-bottom: 50px;">
+        <div class="partners-group">
+          <h3>Ayuntamientos y Juntas Vecinales</h3>
+          <div class="partners-grid" id="partnersAyuntamientos"></div>
+        </div>
+
+        <div class="partners-group">
+          <h3>Colegios y AMPAs</h3>
+          <div class="partners-grid" id="partnersColegios"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- VISTA 5: CONTACTO + FORMULARIO + REDES Y GMAIL        -->
+    <!-- ===================================================== -->
+    <div id="page-contacto" class="page-view">
+      <div class="page-banner">
+        <img class="page-banner-img"
+             src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=80"
+             alt="Contacto TRESPORT León">
+        <div class="container">
+          <div class="banner-top-row">
+            <span class="section-label" style="margin-bottom: 0;">Hablemos</span>
+            <div class="section-logo-badge">
+              <img src="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png" alt="TRESPORT">
+            </div>
+          </div>
+          <h1>¿Trabajamos juntos?</h1>
+          <p class="lead">Déjanos un mensaje en el formulario o escríbenos directamente por WhatsApp o correo electrónico.</p>
+        </div>
+      </div>
+
+      <section class="container" style="padding-bottom: 50px;">
+        <div class="contact-layout">
+          <div class="contact-form-card">
+            <h2>Envíanos un mensaje</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Cuéntanos qué actividad o servicio necesitas y te responderemos lo antes posible.</p>
+
+            <form id="contactForm" class="form-grid" onsubmit="handleContactSubmit(event)">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="fNombre">Nombre y apellidos *</label>
+                  <input id="fNombre" type="text" required placeholder="Ej. Ana García">
+                </div>
+                <div class="field">
+                  <label for="fTelefono">Teléfono</label>
+                  <input id="fTelefono" type="tel" placeholder="Ej. 600 000 000">
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="fEmail">Correo electrónico *</label>
+                  <input id="fEmail" type="email" required placeholder="tu@correo.com">
+                </div>
+                <div class="field">
+                  <label for="fTipo">¿Desde dónde nos escribes?</label>
+                  <select id="fTipo">
+                    <option value="Familia / Particular">Familia / Particular</option>
+                    <option value="Colegio / AMPA">Colegio / AMPA</option>
+                    <option value="Ayuntamiento / Junta Vecinal">Ayuntamiento / Junta Vecinal</option>
+                    <option value="Empresa">Empresa</option>
+                    <option value="Trabaja con nosotros">Trabaja con nosotros</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="fMensaje">Mensaje *</label>
+                <textarea id="fMensaje" required placeholder="Cuéntanos sobre la actividad, fechas aproximadas, edades o cualquier duda..."></textarea>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" required>
+                <span>He leído y acepto el uso de mis datos únicamente para responder a esta consulta.</span>
+              </label>
+
+              <button type="submit" class="btn btn-accent" style="width: 100%; padding: 13px;">
+                Enviar mensaje
+              </button>
+
+              <div id="formStatus" class="form-status">
+                ¡Mensaje preparado! Se abrirá tu aplicación de correo para enviarlo a <strong>tresportcb@gmail.com</strong>. Si prefieres respuesta inmediata, escríbenos por WhatsApp.
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-direct-card">
+            <div>
+              <span class="section-label">Contacto directo</span>
+              <h2 style="font-size: 1.45rem;">WhatsApp y correo</h2>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Elige cualquiera de nuestros teléfonos o escríbenos por Gmail:</p>
+            </div>
+
+            <div class="wa-stack">
+              <a href="https://wa.me/34649293738" target="_blank" rel="noopener" class="btn-wa">
+                <img src="https://i.postimg.cc/bszjPTWR/whatsapp-logo-icon-181734.webp" alt="WhatsApp" class="social-icon-img">
+                <span>649 293 738</span>
+              </a>
+              <a href="https://wa.me/34696393639" target="_blank" rel="noopener" class="btn-wa">
+                <img src="https://i.postimg.cc/bszjPTWR/whatsapp-logo-icon-181734.webp" alt="WhatsApp" class="social-icon-img">
+                <span>696 393 639</span>
+              </a>
+              <a href="https://wa.me/34666202372" target="_blank" rel="noopener" class="btn-wa">
+                <img src="https://i.postimg.cc/bszjPTWR/whatsapp-logo-icon-181734.webp" alt="WhatsApp" class="social-icon-img">
+                <span>666 202 372</span>
+              </a>
+              <a href="mailto:tresportcb@gmail.com" class="btn-gmail">
+                <img src="https://i.postimg.cc/jwsbZ4Hk/Gmail-icon-(2020)-svg.webp" alt="Gmail" class="social-icon-img">
+                <span>tresportcb@gmail.com</span>
+              </a>
+            </div>
+
+            <div class="socials-wrap">
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">Síguenos en redes sociales:</p>
+              <div class="socials">
+                <a href="https://www.instagram.com/tresport_servicios_deportivos?lqvp=NHVrMTA0aGk3Y2do" target="_blank" rel="noopener" class="social-btn">
+                  <img src="https://i.postimg.cc/N2Fjjytx/Boton-Instagram.jpg" alt="Instagram" class="social-icon-img social-icon-cover">
+                  <span>Instagram</span>
+                </a>
+                <a href="https://youtube.com/@tresportsd?si=_MTGbGk76ftjfKcJ" target="_blank" rel="noopener" class="social-btn">
+                  <img src="https://i.postimg.cc/BLq0MBTm/Youtube-logo.png" alt="YouTube" class="social-icon-img">
+                  <span>YouTube</span>
+                </a>
+                <!-- Sustituye el # por tu enlace de Facebook cuando lo tengas -->
+                <a href="#" class="social-btn" title="Añadir enlace de Facebook">
+                  <img src="https://i.postimg.cc/BLq0MBTY/Facebook-logo-(square).png" alt="Facebook" class="social-icon-img">
+                  <span>Facebook</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ================= PIE DE PÁGINA ================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">
+        <img src="https://i.postimg.cc/1f9ZSH2H/Diseno-sin-titulo.png" alt="TRESPORT">
+      </div>
+      <p>© 2026 TRESPORT — Servicios Deportivos · León. Todos los derechos reservados.</p>
+
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/tresport_servicios_deportivos?lqvp=NHVrMTA0aGk3Y2do" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">
+          <img src="https://i.postimg.cc/N2Fjjytx/Boton-Instagram.jpg" alt="Instagram" class="social-icon-img social-icon-cover">
+        </a>
+        <a href="https://youtube.com/@tresportsd?si=_MTGbGk76ftjfKcJ" target="_blank" rel="noopener" class="footer-social-link" aria-label="YouTube">
+          <img src="https://i.postimg.cc/BLq0MBTm/Youtube-logo.png" alt="YouTube" class="social-icon-img">
+        </a>
+        <a href="#" class="footer-social-link" aria-label="Facebook">
+          <img src="https://i.postimg.cc/BLq0MBTY/Facebook-logo-(square).png" alt="Facebook" class="social-icon-img">
+        </a>
+        <a href="https://wa.me/34649293738" target="_blank" rel="noopener" class="footer-social-link" aria-label="WhatsApp">
+          <img src="https://i.postimg.cc/bszjPTWR/whatsapp-logo-icon-181734.webp" alt="WhatsApp" class="social-icon-img">
+        </a>
+        <a href="mailto:tresportcb@gmail.com" class="footer-social-link" aria-label="Gmail">
+          <img src="https://i.postimg.cc/jwsbZ4Hk/Gmail-icon-(2020)-svg.webp" alt="Gmail" class="social-icon-img">
+        </a>
+      </div>
+
+      <div class="footer-links">
+        <button type="button" onclick="openLegal()">Aviso legal y Política de privacidad</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL AVISO LEGAL ================= -->
+  <div id="legalModal" class="modal-backdrop" onclick="if(event.target === this) closeLegal()">
+    <div class="modal">
+      <h3>Aviso Legal y Política de Privacidad</h3>
+      <h4>Titular del sitio web</h4>
+      <p>TRESPORT — Servicios Deportivos (León, España). Correo de contacto: tresportcb@gmail.com. (Espacio reservado para razón social, NIF/CIF y dirección fiscal definitiva).</p>
+      <h4>Protección de datos</h4>
+      <p>Los datos facilitados mediante el formulario, correo electrónico o WhatsApp serán utilizados exclusivamente para atender tu consulta, solicitud de información o candidatura laboral en TRESPORT.</p>
+      <h4>Propiedad intelectual</h4>
+      <p>Los textos, logotipos y contenidos visuales de este sitio web pertenecen a TRESPORT o se utilizan con la debida autorización.</p>
+      <button type="button" class="btn btn-primary modal-close" onclick="closeLegal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    /* ================= COLABORADORES CON TODOS LOS LOGOS REALES ================= */
+    const PARTNERS = {
+      ayuntamientos: [
+        { name: "Ayuntamiento de La Bañeza", logo: "https://i.postimg.cc/WdM19c1L/Escudo-La-Baneza.png" },
+        { name: "Ayuntamiento de Valderrey", logo: "https://i.postimg.cc/18p3W13x/Escudo-Valderrey.png" },
+        { name: "Ayuntamiento de Bustillo del Páramo", logo: "https://i.postimg.cc/G4kmMnhZ/Escudo-Bustillo-del-Paramo.png" },
+        { name: "Ayuntamiento de San Andrés del Rabanedo", logo: "https://i.postimg.cc/JsbzTC4S/Escudo-San-Andres-del-Rabanedo.png" },
+        { name: "Ayuntamiento de Villaquilambre", logo: "https://i.postimg.cc/cvQLDG4z/Escudo-Villaquilambre.png" },
+        { name: "Ayuntamiento de Soto de la Vega", logo: "https://i.postimg.cc/CRjxvpLQ/Escudo-Soto-de-la-Vega.png" },
+        { name: "Ayuntamiento de Urdiales del Páramo", logo: "https://i.postimg.cc/CRjxvpL7/Escudo-Urdiales-del-Paramo.png" },
+        { name: "Ayuntamiento de Villarejo de Órbigo", logo: "https://i.postimg.cc/nXvhdfcd/Escudo-Villarejo-de-Orbigo.png" },
+        { name: "Junta Vecinal de Villoria de Órbigo", logo: "https://i.postimg.cc/yDF8fC8K/Logo-Junta-Vecinal-Villoria-de-Orbigo.png" },
+        { name: "Junta Vecinal Castrillo de las Piedras", logo: "https://i.postimg.cc/cvqJMLZV/Junta-Vecinal-Castrillo-de-las-piedras.png" },
+        { name: "Junta Vecinal de Requejo de la Vega", logo: "https://i.postimg.cc/LJ0N0wCf/Junta-Vecinal-Requejo-de-la-Vega.png" }
+      ],
+      colegios: [
+        { name: "Ntra. Sra. del Carmen (La Bañeza)", logo: "https://i.postimg.cc/jDzS8YSY/Logo-Nuestra-Senora-del-Carmen.png" },
+        { name: "AMPA Martín Monreal (Veguellina de Órbigo)", logo: "https://i.postimg.cc/hX9tCRtq/Logo-Ampa-Martin-Monreal.png" },
+        { name: "Amor Misericordioso (La Nora del Río)", logo: "https://i.postimg.cc/21p5FSmg/Logo-Colegio-La-Nora-del-Rio.png" },
+        { name: "CEIP Teleno (La Bañeza)", logo: "https://i.postimg.cc/75gZBrZq/Logo-Teleno.png" },
+        { name: "CEIP San José de Calasanz (La Bañeza)", logo: "https://i.postimg.cc/fVxRHQRZ/Logo-San-Jose-de-Calasanz.png" },
+        { name: "CRA Hospital de Órbigo", logo: "https://i.postimg.cc/YLHmXVX1/images-(1).jpg" }
+      ]
+    };
+
+    function renderPartners() {
+      const renderList = (containerId, list) => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = list.map(item => `
+          <div class="partner-card">
+            <div class="partner-logo-wrap">
+              <img src="${item.logo}" alt="${item.name}" loading="lazy">
+            </div>
+            <span class="partner-name">${item.name}</span>
+          </div>
+        `).join("");
+      };
+
+      renderList("partnersAyuntamientos", PARTNERS.ayuntamientos);
+      renderList("partnersColegios", PARTNERS.colegios);
+    }
+
+    /* ================= NAVEGACIÓN ENTRE VISTAS ================= */
+    function navigateTo(pageId) {
+      document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("page-" + pageId);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+
+      document.getElementById("mobileDrawer").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    }
+
+    /* ================= CARRUSEL HERO (5 IMÁGENES + 5 ESLÓGANES) ================= */
+    const heroSlides = document.querySelectorAll(".hero-slide");
+    const heroDotsContainer = document.getElementById("heroDots");
+    let currentHero = 0;
+    let heroTimer;
+
+    function buildHeroDots() {
+      heroSlides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "hero-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", "Ir a portada " + (idx + 1));
+        dot.onclick = () => showHeroSlide(idx);
+        heroDotsContainer.appendChild(dot);
+      });
+    }
+
+    function showHeroSlide(index) {
+      currentHero = (index + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((s, i) => s.classList.toggle("active", i === currentHero));
+      document.querySelectorAll(".hero-dot").forEach((d, i) => d.classList.toggle("active", i === currentHero));
+      restartHeroTimer();
+    }
+
+    function moveHeroSlide(step) {
+      showHeroSlide(currentHero + step);
+    }
+
+    function restartHeroTimer() {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => showHeroSlide(currentHero + 1), 5600);
+    }
+
+    const heroEl = document.getElementById("heroCarousel");
+    heroEl.addEventListener("mouseenter", () => clearInterval(heroTimer));
+    heroEl.addEventListener("mouseleave", restartHeroTimer);
+
+    /* ================= CARRUSEL AUTOMÁTICO DE 21 OPINIONES ================= */
+    const slides = document.querySelectorAll(".testimonial-slide");
+    const dotsContainer = document.getElementById("testimonialDots");
+    const counterEl = document.getElementById("tCounter");
+    let currentSlide = 0;
+    let slideTimer;
+
+    function buildDots() {
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "t-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", "Ver opinión " + (idx + 1));
+        dot.onclick = () => showTestimonial(idx);
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function showTestimonial(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+      document.querySelectorAll(".t-dot").forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+      const num = String(currentSlide + 1).padStart(2, "0");
+      const total = String(slides.length).padStart(2, "0");
+      counterEl.textContent = `${num} / ${total}`;
+      restartTestimonialTimer();
+    }
+
+    function moveTestimonial(step) {
+      showTestimonial(currentSlide + step);
+    }
+
+    function restartTestimonialTimer() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => showTestimonial(currentSlide + 1), 5200);
+    }
+
+    const tBox = document.getElementById("testimonialsBox");
+    tBox.addEventListener("mouseenter", () => clearInterval(slideTimer));
+    tBox.addEventListener("mouseleave", restartTestimonialTimer);
+
+    /* ================= EJE CRONOLÓGICO INTERACTIVO ================= */
+    function selectYear(btn) {
+      document.querySelectorAll(".tl-node").forEach(n => n.classList.remove("active"));
+      btn.classList.add("active");
+
+      const card = document.getElementById("tlDetailCard");
+      const color = btn.dataset.color;
+      card.style.setProperty("--active-color", color);
+      document.getElementById("tlDetailYear").textContent = btn.dataset.year;
+      document.getElementById("tlDetailTitle").textContent = btn.dataset.title;
+      document.getElementById("tlDetailText").textContent = btn.dataset.text;
+    }
+
+    /* ================= FORMULARIO DE CONTACTO ================= */
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("fNombre").value.trim();
+      const tel = document.getElementById("fTelefono").value.trim();
+      const email = document.getElementById("fEmail").value.trim();
+      const tipo = document.getElementById("fTipo").value;
+      const mensaje = document.getElementById("fMensaje").value.trim();
+
+      const subject = encodeURIComponent(`Consulta web TRESPORT (${tipo}) - ${nombre}`);
+      const body = encodeURIComponent(
+        `Nombre: ${nombre}\nCorreo: ${email}\nTeléfono: ${tel || "No indicado"}\nPerfil: ${tipo}\n\nMensaje:\n${mensaje}`
+      );
+
+      document.getElementById("formStatus").style.display = "block";
+      window.location.href = `mailto:tresportcb@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    /* ================= MODAL LEGAL ================= */
+    function openLegal() {
+      document.getElementById("legalModal").classList.add("open");
+    }
+    function closeLegal() {
+      document.getElementById("legalModal").classList.remove("open");
+    }
+
+    renderPartners();
+    buildHeroDots();
+    restartHeroTimer();
+    buildDots();
+    restartTestimonialTimer();
+  </script>
+</body>
+</html>
